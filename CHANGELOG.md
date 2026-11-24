@@ -5,6 +5,75 @@ Notable changes, newest first. Dates are the day the work landed on `main`.
 The showcase page carries a shorter, friendlier version of the same history;
 this file is the one meant for people reading the code.
 
+## 2.2.0 "CyberFraud Edition" - 4 December 2026
+
+A bundle imported from inside an investigation now lands in it, and two of the
+four knowledge bases move: F3 1.3 reorganised a good part of what it borrowed
+from ATT&CK into families of its own, and ATLAS 2026.11 turned model
+poisoning into a technique of its own and added attacks on AI hardware.
+
+Nothing you saved changes. A canvas that carries a technique MITRE has since
+retired keeps it, and the bundle stays valid. One thing to know before reusing
+an old case: F3 and ATLAS each gave existing numbers a new meaning (below).
+
+- **Importing from an investigation adds to it.** From inside a case,
+  Import > A STIX bundle created a second investigation beside the open one
+  and moved to it. It now merges the bundle into the investigation you are
+  looking at. An entity already there (same type and name, whatever the
+  case) is the same object: the bundle's relationships and notes attach to
+  it, and it is left as you made it. A relationship or note that already
+  exists is not written twice, so importing the same bundle again changes
+  nothing. Curated entities keep their arrangement, placed below the
+  existing drawing rather than on top of it, and third-party ones go to the
+  triage tray as on any import. The home page still turns a bundle into an
+  investigation of its own.
+
+- **F3 1.3.** 138 techniques become 153. New families for phishing
+  (`F1069`, with vishing, smishing, quishing and phishing links), online
+  personas (`F1060`), relationships cultivated for fraud (`F1061`, romance
+  and pig-butchering included), securities fraud (`F1062`, `F1063`),
+  transaction processing gaps (`F1064`), synthetic identities (`F1065`),
+  control bypass (`F1066`), mule recruitment (`F1067`) and call forwarding
+  (`F1068`). `F1021` becomes Open Financial Account, with merchant and
+  consumer sub-techniques.
+
+- **What F3 stopped borrowing.** F3 replaced `T1598`, `T1660`, `T1585` and
+  `T1585.004` with its own families, so it now reuses 42 ATT&CK numbers
+  instead of 46. The F3 and ATLAS pages say so, and the F3 page takes
+  `T1219` as its example of a borrowed number.
+
+- **Transfer of Funds, reorganised, and the scenarios with it.** F3
+  deprecated `F1025 Electronic Funds Transfer` and folded it into `F1047
+  Transfer of Funds`, now split by payment mechanism. Four fraud scenarios
+  (fake adviser, account takeover, SIM swap, deepfake-assisted transfer)
+  cited `F1025.001` or `F1025.003`; they carry MITRE's replacements,
+  `F1047.001 Peer-to-Peer Transfer` and `F1047.004 Wire Transfer`.
+  **`F1047.001` and `F1047.002` changed meaning**: they were Victim-Authorized
+  and Unauthorized Transfer, they are now Peer-to-Peer Transfer and Real-Time
+  Payment. A card already on a canvas keeps its old name; picking the number
+  again from the palette gives the new one.
+
+- **ATLAS 2026.11.** 221 techniques become 235. Poisoning a model leaves
+  `AML.T0018` for a technique of its own, `AML.T0147 Poison AI Model`, split
+  into training on poisoned data, training process tampering and model
+  update poisoning; embedding malware becomes `AML.T0148 Embed Malicious Code
+  in AI Artifacts`. New techniques cover the hardware AI runs on (side
+  channels, induced faults, hardware trojans, accelerator memory), and
+  links, action summaries and recommended actions join the manipulation of
+  LLM responses. The poisoned-model scenario cited `AML.T0018.000` as
+  Poison AI Model; it now carries `AML.T0147`. **`AML.T0018.000` changed
+  meaning**: it is now Modify AI Model Weights, so a card already on a
+  canvas under the old name describes the new `AML.T0147`.
+
+- **ATT&CK v20.1 and 17 more actors.** ATT&CK adds one malware, `S9048
+  KoSpy`. The actor corpus grows from 923 to 940, none of them a name ATT&CK
+  already resolves.
+
+- **The F3 build names the right release.** It reported "F3 v1.2" while
+  reading `f3-v1.3.json`: it took the version of the first object, and MITRE
+  leaves each technique at the version it last changed in. The release is
+  now read from the file name, and the dataset says 1.3.
+
 ## 2.1.0 "CyberFraud Edition" - 2 November 2026
 
 Two months of the four knowledge bases moving under the canvas, and the
