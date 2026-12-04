@@ -58,12 +58,12 @@
       }
     },
     {
-      "key": "t0018",
+      "key": "t0147",
       "type": "attack-pattern",
       "label": "What is in it",
       "fixed": "Poison AI Model",
       "prefill": {
-        "x_mitre_id": "AML.T0018.000",
+        "x_mitre_id": "AML.T0147",
         "mitre_framework": "mitre-atlas"
       }
     },
@@ -92,7 +92,7 @@
     {
       "from": "actor",
       "rel": "uses",
-      "to": "t0018"
+      "to": "t0147"
     },
     {
       "from": "actor",
@@ -105,7 +105,7 @@
       "to": "victim"
     },
     {
-      "from": "t0018",
+      "from": "t0147",
       "rel": "targets",
       "to": "victim"
     },
