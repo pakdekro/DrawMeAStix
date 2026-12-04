@@ -69,7 +69,7 @@ function technique(entry: AttackEntry): EntityRow {
 
 describe("the distilled dataset", () => {
   it("is populated and well formed", () => {
-    expect(ENTRIES).toHaveLength(221);
+    expect(ENTRIES).toHaveLength(235);
     expect(ATLAS.tactics).toHaveLength(16);
     for (const e of ENTRIES) {
       expect(e.type).toBe("attack-pattern");
